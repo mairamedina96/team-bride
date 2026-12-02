@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Team Bride · Despedida de Agus</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg1:#fff0f5;--bg2:#ffd6e7;--card:#ffffffd9;--text:#5b2a42;--muted:#7d4a63;--pink:#e75a97;--ptext:#b02a69;--btn1:#a32463;--btn2:#c2357a;--field:#ffffff;--soft:#ffffffb3;--pink2:#f7a8c8;--line:#f6cfe0;--gold:#c9a227;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ptext:#ffb3d4;--btn1:#be185d;--btn2:#db2777;--field:#2a1020;--soft:#ffffff14;--bg1:#2a1020;--bg2:#4a1a35;--card:#3b172ad9;--text:#ffe3ef;--muted:#e0a8c4;--pink:#f472b6;--pink2:#9d4a78;--line:#6b2d51;--gold:#e6c65a}}
+:root[data-theme="dark"]{--ptext:#ffb3d4;--btn1:#be185d;--btn2:#db2777;--field:#2a1020;--soft:#ffffff14;--bg1:#2a1020;--bg2:#4a1a35;--card:#3b172ad9;--text:#ffe3ef;--muted:#e0a8c4;--pink:#f472b6;--pink2:#9d4a78;--line:#6b2d51;--gold:#e6c65a}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:linear-gradient(160deg,var(--bg1),var(--bg2));color:var(--text);font-family:"Playfair Display",Georgia,"Times New Roman",serif;overflow-x:hidden}
+.petals{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.petals i{position:absolute;top:-30px;font-style:normal;opacity:.55;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.petals{display:none}}
+main{position:relative;z-index:1;max-width:520px;margin:0 auto;padding:28px 18px 48px}
+.card{background:var(--card);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:26px;padding:26px 22px;box-shadow:0 12px 34px rgba(231,90,151,.18);text-align:center}
+.crown{font-size:44px;margin:0}
+.script{font-family:"Great Vibes","Brush Script MT",cursive;color:var(--ptext);font-size:48px;line-height:1.05;margin:4px 0}
+h1{font-size:22px;margin:6px 0 4px;font-weight:500}
+p{margin:6px 0;color:var(--muted)}
+input[type=text]{width:100%;margin-top:16px;padding:13px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--field);color:var(--text);font:inherit;font-size:17px;text-align:center}
+input[type=text]:focus{outline:2px solid var(--pink2);border-color:var(--ptext)}
+input::placeholder{color:var(--muted);opacity:1}
+.btn{display:inline-block;margin-top:16px;padding:13px 26px;border-radius:999px;border:0;background:linear-gradient(135deg,var(--btn1),var(--btn2));color:#fff;font:inherit;font-size:16px;cursor:pointer;text-decoration:none;box-shadow:0 6px 16px rgba(231,90,151,.35)}
+.btn:disabled{opacity:.5;cursor:default}
+.hidden{display:none}
+.info{display:grid;gap:10px;margin:18px 0 6px;text-align:left}
+.info div{display:flex;gap:12px;align-items:center;background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:11px 14px}
+.info b{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.info span.e{font-size:24px}
+h2{font-size:20px;margin:24px 0 4px;font-weight:700}
+.item{display:flex;gap:12px;align-items:flex-start;text-align:left;padding:12px 14px;margin-top:10px;background:var(--soft);border:1px solid var(--line);border-radius:16px;cursor:pointer}
+.item input{width:22px;height:22px;accent-color:var(--pink);flex:none;margin-top:2px}
+.item.on{border-color:var(--ptext);background:var(--soft)}
+.item small{display:block;color:var(--muted);font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px}
+.chip{padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);background:#fff6;color:var(--text);font:inherit;font-size:14px;cursor:pointer}
+.chip.on{background:var(--pink);border-color:var(--pink);color:#fff}
+.prog{height:8px;border-radius:999px;background:var(--line);margin-top:16px;overflow:hidden}
+.prog div{height:100%;width:0;background:linear-gradient(90deg,var(--pink2),var(--pink));transition:width .3s}
+.note{font-size:13px;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="petals" id="petals" aria-hidden="true"></div>
+<main>
+  <section class="card" id="login">
+    <p class="crown">👑</p>
+    <div class="script">Team Bride</div>
+    <h1>Despedida de soltera de Agus</h1>
+    <p>Ingresá tu nombre para entrar</p>
+    <input type="text" id="name" placeholder="Tu nombre" autocomplete="given-name" maxlength="30">
+    <button class="btn" id="enter" disabled>Entrar 💖</button>
+  </section>
+
+  <section class="card hidden" id="home">
+    <p class="crown">💍</p>
+    <p>Bienvenida</p>
+    <div class="script" id="hello"></div>
+    <h1>¡Team Bride!</h1>
+    <p>¡Última noche de soltera! Lo que pasa en el quincho, se queda en el quincho 🥂</p>
+
+    <div class="info" id="info"></div>
+
+    <h2>Tu lista para el gran día</h2>
+    <p>Tocá lo que ya tenés listo</p>
+    <div id="list"></div>
+
+    <div class="prog"><div id="bar"></div></div>
+    <p class="note" id="count"></p>
+
+    <h2>Cómo llegar</h2>
+    <p>Seguí la ruta de ingreso correcta hasta el quincho</p>
+    <a class="btn" id="map" href="#" target="_blank" rel="noopener">Ver ruta en Google Maps 📍</a>
+  </section>
+</main>
+
+<script>
+/* ===== DATOS DE LA FIESTA: editá acá ===== */
+const CFG = {
+  novia: 'Agus',
+  fecha: 'Lunes 7 de diciembre de 2026',
+  hora: '19:00 hs',
+  lugar: 'Quincho Arcadia',
+  dress: 'Negro 🖤',
+  mapa: 'https://www.google.com/maps/d/viewer?mid=1i2CSrqQ3bVM7gLu28kDIGy6lEx_V61o'
+};
+const ITEMS = [
+  {id:'comida', e:'🧺', t:'Comida a la canasta', s:'Algo rico para compartir'},
+  {id:'malla',  e:'👙', t:'Malla o bikini para la pileta', s:'Y una toalla'},
+  {id:'ropa',   e:'🖤', t:'Outfit negro', s:'Elegí tu mejor look en negro'},
+  {id:'bebida', e:'🥂', t:'Tu bebida favorita', s:'Cada invitada lleva la suya'},
+  {id:'regalo', e:'🎁', t:'Regalo sorpresa o random para la novia', s:'Algo chiquito, divertido o lo que se te ocurra para Agus (no es obligatorio)'}
+];
+const $ = id => document.getElementById(id);
+const st = {name:'', checks:{}, drink:''};
+const KEY = 'teambride-v1';
+
+function load(){ try{ const s = JSON.parse(localStorage.getItem(KEY)||'null'); if(s){ st.name=s.name||''; st.checks=s.checks||{}; st.drink=s.drink||''; } }catch(e){} }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(st)); }catch(e){} }
+function cap(s){ return s.trim().split(/\s+/).map(w=>w.charAt(0).toUpperCase()+w.slice(1).toLowerCase()).join(' '); }
+
+function renderInfo(){
+  $('info').innerHTML = [['📅','Fecha',CFG.fecha],['⏰','Comienza',CFG.hora],['📍','Lugar',CFG.lugar],['🖤','Dress code',CFG.dress]]
+    .map(([e,l,v])=>`<div><span class="e">${e}</span><div><b>${l}</b>${v}</div></div>`).join('');
+}
+function renderList(){
+  $('list').innerHTML = ITEMS.map(i=>`<label class="item${st.checks[i.id]?' on':''}"><input type="checkbox" data-id="${i.id}" ${st.checks[i.id]?'checked':''}><div>${i.e} ${i.t}<small>${i.s}</small></div></label>`).join('');
+  $('list').querySelectorAll('input').forEach(c=>c.addEventListener('change',()=>{st.checks[c.dataset.id]=c.checked;save();update();renderList();}));
+}
+function update(){
+  const done = ITEMS.filter(i=>st.checks[i.id]).length;
+  const total = ITEMS.length;
+  $('bar').style.width = (done/total*100)+'%';
+  $('count').textContent = done===total ? '¡Todo listo, bellezaaaaa! ✨' : `${done} de ${total} listos`;
+}
+function showHome(){
+  $('login').classList.add('hidden'); $('home').classList.remove('hidden');
+  $('hello').textContent = st.name;
+  renderInfo(); renderList(); $('map').href = CFG.mapa; update();
+  window.scrollTo(0,0);
+}
+$('name').addEventListener('input',()=>{$('enter').disabled = $('name').value.trim().length<2;});
+$('name').addEventListener('keydown',e=>{if(e.key==='Enter'&&!$('enter').disabled)$('enter').click();});
+$('enter').addEventListener('click',()=>{st.name=cap($('name').value);save();showHome();});
+
+const P=['🌸','💗','✨','🎀','🌷'];
+for(let i=0;i<14;i++){const el=document.createElement('i');el.textContent=P[i%P.length];
+  el.style.left=Math.random()*100+'%';el.style.fontSize=(12+Math.random()*14)+'px';
+  el.style.animationDuration=(9+Math.random()*10)+'s';el.style.animationDelay=(-Math.random()*15)+'s';$('petals').appendChild(el);}
+
+load();
+if(st.name){ showHome(); }
+</script>
+</body>
+</html>
